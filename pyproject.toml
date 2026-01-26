@@ -1,0 +1,47 @@
+[project]
+name = "graph-navigator"
+version = "0.1.0"
+description = "A production-ready FastAPI service for directed graph traversal"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "alembic>=1.18.1",
+    "fastapi>=0.128.0",
+    "pydantic-settings>=2.12.0",
+    "pymysql[rsa]>=1.1.2",
+    "sqlmodel>=0.0.31",
+    "uvicorn>=0.40.0",
+]
+
+[project.optional-dependencies]
+viz = [
+    "graphviz>=0.20",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.0",
+    "pytest>=9.0.2",
+    "pytest-asyncio>=1.3.0",
+    "pytest-cov>=7.0.0",
+    "pytest-mock>=3.15.1",
+    "ruff>=0.14.14",
+    "ty>=0.0.13",
+]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 119
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["B008"]  # Allow Depends() in function defaults (FastAPI pattern)
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-v --cov=nodesapi --cov-report=term-missing"
+
+[tool.coverage.run]
+source = ["nodesapi"]
+omit = ["*/tests/*"]

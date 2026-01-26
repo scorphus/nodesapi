@@ -1,0 +1,13 @@
+,type,Holding X,Company Y,Company Z,Sub Co,Final Co,Company V,Company W,Offshore Ltd,Trust Alpha
+Person A,person,60,,,,5,,,100,
+Person B,person,40,,35,,,,,,
+Person C,person,,,,,5,75,,,
+Holding X,company,,50,,,,,50,,33
+Company Y,company,,,40,,5,20,,,
+Company Z,company,,,,90,,,,,
+Sub Co,company,,25,,,80,,,,30
+Final Co,company,,,10,,,5,,,17
+Company V,company,,,,,,,50,,
+Company W,company,,,10,10,,,,,
+Offshore Ltd,company,,,5,,5,,,,20
+Trust Alpha,company,,25,,,,,,,

@@ -1,0 +1,11 @@
+,type,Node 01,Node 02,Node 03,Node 04,Node 05,Node 06,Node 07,Node 08,Node 09,Node 10
+Node 01,node,,1,1,1,1,1,1,1,1,1
+Node 02,node,1,,1,1,1,1,1,1,1,1
+Node 03,node,1,1,,1,1,1,1,1,1,1
+Node 04,node,1,1,1,,1,1,1,1,1,1
+Node 05,node,1,1,1,1,,1,1,1,1,1
+Node 06,node,1,1,1,1,1,,1,1,1,1
+Node 07,node,1,1,1,1,1,1,,1,1,1
+Node 08,node,1,1,1,1,1,1,1,,1,1
+Node 09,node,1,1,1,1,1,1,1,1,,1
+Node 10,node,1,1,1,1,1,1,1,1,1,

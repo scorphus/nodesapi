@@ -1,0 +1,38 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_NAME=${DB_NAME:-nodesapi}
+      - DB_USER=${DB_USER:-nodes_user}
+      - DB_PASS=${DB_PASS:-nodes_pass}
+      - DEBUG=${DEBUG:-false}
+      - MAX_TRAVERSAL_DEPTH=${MAX_TRAVERSAL_DEPTH:-10}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASS:-root}
+      MYSQL_DATABASE: ${DB_NAME:-nodesapi}
+      MYSQL_USER: ${DB_USER:-nodes_user}
+      MYSQL_PASSWORD: ${DB_PASS:-nodes_pass}
+    ports:
+      - "${DB_PORT:-3306}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  mysql_data:

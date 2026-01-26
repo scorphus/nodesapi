@@ -1,0 +1,6 @@
+,type,Company A,Company B,Company C
+Person X,person,100,,
+Person Y,person,,40,
+Company A,company,,60,
+Company B,company,,,100
+Company C,company,,,
