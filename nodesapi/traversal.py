@@ -69,10 +69,7 @@ def get_connected_nodes(session: Session, node_id: int, direction: Direction = D
         WHERE NOT EXISTS (SELECT 1 FROM reachable)
     """)
 
-    result = session.execute(  # type: ignore[deprecated]
-        query,
-        {"start_node": node_id},
-    )
+    result = session.exec(query, params={"start_node": node_id})
     rows = list(result)
 
     # Check if starting node exists (start_exists will be 0 if not found)

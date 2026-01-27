@@ -31,7 +31,7 @@ def handle_database_error(request: Request, exc: SQLAlchemyError) -> JSONRespons
 def health_check(session: Session = Depends(get_session)) -> JSONResponse:
     """Health check endpoint with database connectivity test."""
     try:
-        session.execute(text("SELECT 1"))
+        session.exec(text("SELECT 1"))
         return JSONResponse(content={"status": "healthy"})
     except SQLAlchemyError:
         logger.exception("Health check failed: database unreachable")
