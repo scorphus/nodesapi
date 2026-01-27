@@ -15,8 +15,8 @@ from nodesapi.traversal import Direction, get_connected_nodes
 logger = logging.getLogger(__name__)
 
 app = FastAPI(
-    title="Graph Navigator Service",
-    description="A production-ready service for managing and traversing directed graphs",
+    title="nodesapi",
+    description="A service for traversing directed graphs",
     version="0.1.0",
 )
 

@@ -1,4 +1,4 @@
-# Graph Navigator Service
+# nodesapi
 
 A FastAPI service for traversing directed graphs. Given a node, returns all reachable nodes via a single recursive database query.
 
