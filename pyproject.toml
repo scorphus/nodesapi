@@ -44,4 +44,4 @@ addopts = "-v --cov=nodesapi --cov-report=term-missing"
 
 [tool.coverage.run]
 source = ["nodesapi"]
-omit = ["*/tests/*"]
+omit = ["*/tests/*", "nodesapi/seed.py"]
