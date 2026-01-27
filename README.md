@@ -6,11 +6,11 @@ A FastAPI service for traversing directed graphs. Given a node, returns all reac
 
 ```bash
 # Install dependencies and start MySQL
-make dev
-make up
+uv sync --all-extras  # make dev
+docker compose up -d  # make up
 
 # Run migrations and seed
-make migrate
+uv run alembic upgrade head  # make migrate
 uv run python -m nodesapi.seed extras/sample_28_nodes.csv --force
 
 # Start the server
