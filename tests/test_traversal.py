@@ -2,6 +2,7 @@
 
 import pytest
 
+from nodesapi.exceptions import NodeNotFoundError
 from nodesapi.graph import Edge, Node
 from nodesapi.traversal import Direction, get_connected_nodes
 
@@ -47,3 +48,32 @@ class TestGetConnectedNodes:
         nodes = get_connected_nodes(session, diamond_graph["d"].id, Direction.incoming)
         names = {n.name for n in nodes}
         assert names == {"A", "B", "C"}
+
+
+class TestSentinelRowPattern:
+    """Tests for sentinel row pattern that distinguishes 404 from empty results."""
+
+    def test_nonexistent_node_raises_error(self, session):
+        """Node doesn't exist → raises NodeNotFoundError."""
+        with pytest.raises(NodeNotFoundError):
+            get_connected_nodes(session, 99999)
+
+    def test_isolated_node_returns_empty_list(self, session):
+        """Node exists but has no connections → returns empty list."""
+        node = Node(name="Isolated", node_type="test")
+        session.add(node)
+        session.commit()
+        session.refresh(node)
+        assert node.id is not None
+        result = get_connected_nodes(session, node.id)
+        assert result == []
+
+    def test_isolated_node_incoming_returns_empty_list(self, session):
+        """Node exists but has no incoming connections → returns empty list."""
+        node = Node(name="Isolated", node_type="test")
+        session.add(node)
+        session.commit()
+        session.refresh(node)
+        assert node.id is not None
+        result = get_connected_nodes(session, node.id, Direction.incoming)
+        assert result == []
