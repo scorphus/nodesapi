@@ -20,6 +20,7 @@ class NodeRead(SQLModel):
     id: int
     name: str
     node_type: str
+    weight: float | None = None
 
 
 class Edge(SQLModel, table=True):

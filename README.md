@@ -27,6 +27,19 @@ curl localhost:8000/api/v1/nodes/1/connected | jq
 | GET    | `/health`                                         | Health check                           |
 | GET    | `/api/v1/nodes/{id}/connected`                    | Get all reachable nodes                |
 | GET    | `/api/v1/nodes/{id}/connected?direction=incoming` | Get all nodes that can reach this node |
+| GET    | `/api/v1/nodes/{id}/connected?weight_agg=sum`     | Include aggregated edge weights        |
+
+#### Weight Aggregation
+
+The `weight_agg` parameter controls how edge weights are accumulated along paths:
+
+| Value     | Accumulation | Final     | Use case                        |
+| --------- | ------------ | --------- | ------------------------------- |
+| `none`    | -            | -         | No weights (default, fastest)   |
+| `sum`     | a + b        | MIN       | Distance, cost, time            |
+| `product` | a × b        | MAX       | Ownership %, probability        |
+| `min`     | min(a, b)    | MAX       | Bandwidth, bridge clearance     |
+| `max`     | max(a, b)    | MIN       | Security clearance, max load    |
 
 ### Example Response
 
@@ -111,11 +124,10 @@ alembic/
 
 ### Trade-offs
 
-| Decision          | Trade-off                                                         |
-| ----------------- | ----------------------------------------------------------------- |
-| No CRUD endpoints | Data managed via seed script only                                 |
-| SQLite for tests  | Requires SQLite 3.8.3+ (WITH RECURSIVE support)                   |
-| No edge weights   | Weights stored but not exposed yet (sum, product, min, max, avg?) |
+| Decision          | Trade-off                                       |
+| ----------------- | ----------------------------------------------- |
+| No CRUD endpoints | Data managed via seed script only               |
+| SQLite for tests  | Requires SQLite 3.8.3+ (WITH RECURSIVE support) |
 
 ## Development
 

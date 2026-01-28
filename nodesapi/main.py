@@ -10,7 +10,7 @@ from nodesapi.config import settings
 from nodesapi.database import get_session
 from nodesapi.exceptions import NodeNotFoundError
 from nodesapi.graph import ConnectedNodesResponse
-from nodesapi.traversal import Direction, get_connected_nodes
+from nodesapi.traversal import Direction, WeightAgg, get_connected_nodes
 
 logger = logging.getLogger(__name__)
 
@@ -45,21 +45,20 @@ def health_check(session: Session = Depends(get_session)) -> JSONResponse:
 def get_connected(
     node_id: int,
     direction: Direction = Direction.outgoing,
+    weight_agg: WeightAgg = WeightAgg.none,
     session: Session = Depends(get_session),
 ) -> dict:
     """
     Get all nodes connected to the given node.
 
-    Performs a recursive traversal of the directed graph starting from the
-    specified node.
-
     Args:
         node_id: Starting node ID
         direction: "outgoing" (default) = nodes this node reaches;
                    "incoming" = nodes that reach this node
+        weight_agg: Weight aggregation (none, sum, product, min, max)
     """
     try:
-        nodes = get_connected_nodes(session, node_id, direction)
+        nodes = get_connected_nodes(session, node_id, direction, weight_agg)
     except NodeNotFoundError as e:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e)) from e
     return {
