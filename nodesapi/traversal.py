@@ -40,6 +40,7 @@ def get_connected_nodes(session: Session, node_id: int, direction: Direction = D
 
     # Single query: recursive CTE with UNION for automatic cycle handling
     # UNION deduplicates, so nodes already reached won't be re-explored
+    # Returns: NULL row if node doesn't exist, empty if no connections, N rows otherwise
     query = text(f"""
         WITH RECURSIVE
         start_node AS (
@@ -60,20 +61,25 @@ def get_connected_nodes(session: Session, node_id: int, direction: Direction = D
             FROM edges e
             INNER JOIN reachable r ON e.{from_col} = r.node_id
         )
-        SELECT n.id, n.name, n.node_type, (SELECT COUNT(*) FROM start_node) AS start_exists
+        SELECT n.id, n.name, n.node_type
         FROM nodes n
         WHERE n.id IN (SELECT node_id FROM reachable)
           AND n.id != :start_node
+          AND EXISTS (SELECT 1 FROM start_node)
         UNION ALL
-        SELECT NULL, NULL, NULL, (SELECT COUNT(*) FROM start_node)
-        WHERE NOT EXISTS (SELECT 1 FROM reachable)
+        SELECT NULL, NULL, NULL
+        WHERE NOT EXISTS (SELECT 1 FROM start_node)
     """)
 
-    rows = list(session.exec(query, params={"start_node": node_id}))
+    result = session.exec(query, params={"start_node": node_id})
+    first = next(result, None)
 
-    # Check if starting node exists (start_exists will be 0 if not found)
-    if rows[0].start_exists == 0:
-        raise NodeNotFoundError(node_id)
+    if first is None:
+        return []  # Node exists, no connections
+    if first.id is None:
+        raise NodeNotFoundError(node_id)  # Node doesn't exist
 
-    # Filter out the sentinel row (has NULL id) and build Node objects
-    return [Node(id=row.id, name=row.name, node_type=row.node_type) for row in rows if row.id is not None]
+    # Node exists with connections - build single list
+    nodes = [Node(id=first.id, name=first.name, node_type=first.node_type)]
+    nodes.extend(Node(id=r.id, name=r.name, node_type=r.node_type) for r in result)
+    return nodes
