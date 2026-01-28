@@ -69,11 +69,10 @@ def get_connected_nodes(session: Session, node_id: int, direction: Direction = D
         WHERE NOT EXISTS (SELECT 1 FROM reachable)
     """)
 
-    result = session.exec(query, params={"start_node": node_id})
-    rows = list(result)
+    rows = list(session.exec(query, params={"start_node": node_id}))
 
     # Check if starting node exists (start_exists will be 0 if not found)
-    if not rows or rows[0].start_exists == 0:
+    if rows[0].start_exists == 0:
         raise NodeNotFoundError(node_id)
 
     # Filter out the sentinel row (has NULL id) and build Node objects
