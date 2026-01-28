@@ -111,10 +111,11 @@ alembic/
 
 ### Trade-offs
 
-| Decision          | Trade-off                                       |
-| ----------------- | ----------------------------------------------- |
-| No CRUD endpoints | Data managed via seed script only               |
-| SQLite for tests  | Requires SQLite 3.8.3+ (WITH RECURSIVE support) |
+| Decision          | Trade-off                                                         |
+| ----------------- | ----------------------------------------------------------------- |
+| No CRUD endpoints | Data managed via seed script only                                 |
+| SQLite for tests  | Requires SQLite 3.8.3+ (WITH RECURSIVE support)                   |
+| No edge weights   | Weights stored but not exposed yet (sum, product, min, max, avg?) |
 
 ## Development
 
