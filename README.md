@@ -13,7 +13,7 @@ docker compose up -d  # make up
 uv run alembic upgrade head  # make migrate
 uv run python -m nodesapi.seed extras/sample_28_nodes.csv --force
 
-# Start the server
+# Start the server (dev mode)
 uv run uvicorn nodesapi.main:app --reload
 
 # Query connected nodes
